@@ -1,0 +1,30 @@
+
+[
+  {
+    "emp_id": 101,
+    "name": "Jane Doe",
+    "department": "Engineering",
+    "designation": "Software Engineer",
+    "salary": 85000,
+    "email": "jane.doe@example.com",
+    "skills": ["Python", "Pandas", "SQL"]
+  },
+  {
+    "emp_id": 102,
+    "name": "John Smith",
+    "department": "Data Science",
+    "designation": "Data Analyst",
+    "salary": 75000,
+    "email": "john.smith@example.com",
+    "skills": ["Excel", "Python", "Tableau"]
+  },
+  {
+    "emp_id": 103,
+    "name": "Alice Johnson",
+    "department": "Human Resources",
+    "designation": "HR Manager",
+    "salary": 70000,
+    "email": "alice.j@example.com",
+    "skills": ["Recruitment", "Communication", "Management"]
+  }
+]

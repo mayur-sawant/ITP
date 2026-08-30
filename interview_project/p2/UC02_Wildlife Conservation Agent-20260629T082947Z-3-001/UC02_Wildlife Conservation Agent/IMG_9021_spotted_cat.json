@@ -1,0 +1,16 @@
+{
+  "image_id": "IMG_9021",
+  "detections": [
+    {
+      "bounding_box": [120, 45, 800, 600],
+      "scientific_name": "Panthera pardus orientalis",
+      "common_name": "Amur Leopard",
+      "confidence_score": 0.98,
+      "classification_category": "Mammal"
+    }
+  ],
+  "metadata": {
+    "lat": 43.1123,
+    "lon": 131.8972
+  }
+}

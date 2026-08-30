@@ -1,0 +1,75 @@
+h1{
+    text-align : center;
+    color: red;
+    background-color: rosybrown;
+}
+
+form{
+    width: 200px;
+    margin: 0 auto;
+    background-color: lightgray;
+    padding: 20px;
+}
+
+form [type="submit" ]{
+    color: white;
+    background-color: black;
+}
+
+p{
+    text-align: justify;
+    color: grey;
+
+}
+
+.demo{
+    color: rgb(180, 0, 63);
+}
+
+
+.flex-container {
+    display: flex;
+    gap: 10px;
+    border: 1px solid black;
+    border-width: 2px 0;
+    border-style: groove;
+    background-color: lightcoral;
+}
+
+.form{
+    flex: 1;
+    border: 1px solid rgb(141, 13, 13);
+    background-color: rgb(255, 255, 255);
+}
+
+.para{
+    flex: 2;
+    border: 1px solid rgb(141, 13, 13);
+    background-color: rgb(255, 255, 255);
+}
+
+map {
+    border: 10px ;
+    border-radius: 10px 5px;
+    display: flex;
+}
+
+.mapm{
+    flex: 1;
+}
+
+.contact{
+    flex: 1;
+}
+
+gmp-map {
+                height: 500px;
+                width : 500px;
+            }
+            html,
+            body {
+                height: 200px;
+                margin: 0;
+                padding: 0;
+            }
+        

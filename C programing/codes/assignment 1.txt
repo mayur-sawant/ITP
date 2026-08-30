@@ -1,0 +1,27 @@
+#include<stdio.h>
+
+int main(){
+    int counter = 0;
+    int num =1;
+    int sum=2,num1, rem , total =0,i;
+   
+    while (counter<=25){
+        num1=sum;
+
+        while (sum!=0){
+            rem = sum % 10;
+            sum = sum /10;
+            total = total + rem*rem*rem;
+
+            if (sum==num1){
+                counter+=1;
+            }
+
+
+        }
+        sum++;
+    }
+
+    printf("%d",counter);
+
+}

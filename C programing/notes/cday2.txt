@@ -1,0 +1,104 @@
+in C lang any non zero value(other than 0) is treated as true and value of true is 1
+-5-->true-->1
+600 -->true -->1
+3.4 -->true--->1
+0--->false---->0
+
+Logical Operator( &&(AND) (OR) !(NOT))
+      
+input    &&    
+0 0      0    0
+0 1      0    1
+1 0      0    1
+1 1       1    1
+
+!(NOT) ==>Require only 1 operand  .also called as unary logical operator
+!1-->0
+!0-->1
+!5-->!1-->0
+!3.4 --->!1--->0
+========================================
+
+rule no 1:
+1)int/int --->int
+
+10/2-->5
+9/2-->4
+7/2-->3
+
+2)int/float--->float
+9/2.0f -->4.5
+7/2.0f-->3.5
+
+3)float/int-->float
+9.0f/2 -->4.5
+
+4)float/float--->float
+9.0f/2.0f--->4.5
+=======================================
+rule 2:
+
+in assignment operator datatype of LHS AND RHS SHOULD BE SAME , then only value of rhs is assigned into variable of lhs 
+
+int a  =    10;
+
+rule 3:
+in assignment operator if  datatype of LHS AND RHS are not same then typecasting will takes place either by compiler or by programmer.
+typecasting : converting 1 datatype into another datatype is called as typecasting.
+typecasting can be of 2 types
+1)implicit typecasting:typecasting done by compiler implicitly
+2)explicit typecasting:typecasting done by programmer explicitly
+
+int a=5;
+int b=2;
+int c  =  a/b;
+    = 5/2 
+int c =2(int)
+c=2
+===================
+int a=5;
+int b=2;
+float c  =  a/b;
+float c  = 2(int)
+//compiler converts 2 into 2.0
+c=2.0
+
+limitations
+==>loss of precisions after decimal point
+==>will not get exact values
+
+if we want exact values then we have to do explicit typecasting
+
+int a=5;
+int b=2;
+float c  =(float)  a/b;
+    =(float)5/2
+float c= 2.5f
+
+
+=====================
+scanf() is used to accept inputs from user
+print() is used to display output on console
+
+==============================
+1)addition of 2  number and store the result in 3rd variable and display the result store in 3rd variable
+
+main()
+{
+  int a,b,c;//declaration of 3 variables
+  printf("enter 2 numbers");
+  scanf("%d%d",&a,&b);
+  c=a+b;
+  printf("result is %d ",c);
+
+}
+
+2)WAP TO accept value of  length and breadth from the user and calculate area of rectangle and print value of area on console
+main()
+{
+  int length,breadth,area;
+  printf("accept length and breadth");
+  scanf("%d%d",&length,&breadth);
+  area=length* breadth;
+  printf("area is %d",area);
+}

@@ -1,0 +1,324 @@
+
+
+FAQ:
+WHAT IS LANGUAGE?
+==>A lang is used to communicate.
+==>Language is a mode of communication that is used to share ideas, opinions with each other.we need a language that is understandable by both communicators.
+==>For general communication,use general lang like hindi, english etc
+
+FAQ:
+What is Computer Language?
+==>A lang is used to communicate with the computer m/c.
+ ==>But why?
+==>instead of performing complex operation manually,it is better to interact with computer /m/c....Within fraction of sec we will get answer.Time and human effort will get reduced.
+
+==>But we can communicate with computer in that language, which is understandable to the computer.
+i.e machine lang/binary lang. 0 /1 format
+==>for that we need to pass intructions to a computer  in a machine/binary code only.
+
+FAQ:
+Can any1 pass instructions in binary lang?
+==>no not possible.
+==>we cannot write applications in binary lang because of its  complex nature.
+ for that we have to first learn one programming lang.
+
+==>A programming language is a computer language that is used by programmers (developers) to communicate with computers. It is a set of instructions written in any specific language ( C, C++, Java, Python) to perform a specific task.
+
+==>using programming lang we are writing programs (source code). source code cannot communicate with computer directly because whatever instructions has written it is in english lang.computer cannot understand english. it understand only binary lang.1/0 ...
+
+FAQ:
+How to convert english statments to binary lang?
+==>Compiler is a predefined program/software responsible for conversion into binary languages.
+==>After compilation process, we can  pass input to the computer for processing the output. this is 
+the process of communication with the computer.
+====================================================================
+platform means combination of underlying OS and its related hardwares
+
+Platform Dependency...
+==>Platform dependent  refers to applications that run under only one operating system .
+==>On which platform we compile the application,on the same platform only we can run the application
+
+==================================================================
+IDENTIFIER
+
+==>Identifier is a name given to the entity/container(variable,array,string,function,structure) .
+==>Identifiers are userdefined words.
+==>An identifier can be composed of letters such as uppercase, lowercase letters, underscore, digits, but the starting letter should be either an alphabet or an underscore.
+ex:
+_num  //allowed
+num_1 //allowed
+
+Rules for constructing C identifiers
+
+1)The first character of an identifier should be either an alphabet or an underscore, and then it can be followed by any of the character, digit, or underscore.
+num1; 
+1num;//error
+_num1;
+_1num;
+
+2)It should not begin with any numerical digit.
+
+3)In identifiers, both uppercase and lowercase letters are distinct. Therefore, we can say that identifiers are case sensitive.
+
+4)Commas or blank spaces cannot be specified within an identifier.
+num 1 ; //error
+
+5)Keywords cannot be represented as an identifier. it means while giving name to identifier we can use predefined words.
+
+6)The length of the identifiers should not be more than 31 characters.
+
+7)Identifiers should be written in such a way that it is meaningful, short, and easy to read.
+pi
+PI
+
+
+==============================================================================
+
+VARIABLE
+==>A variable is a container in which we can store data of different types 
+==>A variable should occupy memory on RAM
+==>giving name to the variable is nothing but giving identity to the variable 
+==>for giving name to the variable, we should follow certain rules and regulations
+==>giving name to the variable is an example of identifier(giving name to the container)
+
+
+==>variable name should not be a keyword, it should be userdefined name.
+
+syntax:
+data_type variable_name ;
+variablename=value   // defining single variable
+
+int num;//declaration
+num=10;//  initilization of a variable or variable is initilaized with value 10
+
+int break;//error(variable name should not be a keyword)
+break=20;
+
+int Break;//valid because it is not keyword 
+int BREAK;//valid
+
+char ch;
+ch='A';
+//char ch='A';
+
+int num=10;//num variable is initialized at the time of declaration
+char ch='A';
+int BREAK=20;
+
+int a=10,20;//error
+//we can store only 1 value in a single variable
+
+
+
+================================================
+
+            or
+data_type variable_name1, variable_name2;    // declaring multiple variable
+int a,b; // declaring 2 variables
+a=10;
+b=20;
+
+int a=10,b=20;
+
+=============================================================
+int x;//declaration ,only memory for that varaible is allocated
+x=10;//initilization, assigning/initilizing value to the variable
+int x=20;//declaration+initilization, memory is allocated to variable + giving value to the variable
+
+char ch='z';
+char ch=z;//error ==>character value should be enclosed in a single quotes
+====================================================================================
+Rules for Naming Variables in C
+
+You can assign any name to the variable as long as it follows the following rules:
+
+A variable name must only contain alphabets, digits, and underscore.
+A variable name must start with an alphabet or an underscore only. It cannot start with a digit.
+No whitespace is allowed within the variable name.
+A variable name must not be any reserved word or keyword.
+
+int BREAK;//valid
+int Break;//valid
+int break;//invalid
+int break1=1,2;//not valid
+//in 1 variable we can store only 1 value
+char ch='A','B'; //invalid
+==============================================================================================
+
+=======================================================================================
+KEYWORDS
+==>keywords is a predefined words whose meaning and functionality is already predefine and
+ as a user we cannot change any one of those...
+==>keywords always use in small letters
+BREAK//error->it is no longer a keyword
+break // valid
+==>we cannot use keywords as an identifiers in giving name to variable,array,function.
+=======================================================================
+
+Keyword														Identifier
+Keyword is a pre-defined word.						The identifier is a user-defined word
+It must be used in a lowercase letter.				It can be written in both lowercase and 															uppercase letters.
+Its meaning is pre-defined in the c compiler.			Its meaning is not defined in the c 																compiler.
+
+=================================================================================
+
+Data Types in C
+A data type specifies the type of data that a variable can store such as integer, floating, character, etc.
+
+
+Integer
+keyword-->int
+range: -32768 to 32767
+16/32 bit --->2 bytes
+64 bit-->4 bytes
+format specifier--> %d
+
+
+Float(decimal)
+keyword-->float
+16/32 bit --->2 bytes
+64 bit-->4 bytes
+format specifier--> %f
+
+
+Double(decimal)
+==>double is also called as long float
+keyword-->float
+16/32 bit --->4 bytes
+64 bit-->8 bytes
+format specifier--> %lf
+
+Character
+keyword-->char
+16/32 bit --->1 byte
+64 bit-->1 byte
+format specifier--> %c
+
+1--> int
+1.0-->in c lang every decimal number is by default double
+1.0f-->float
+'1'-->char
+"abcd"--->"1234"-->string
+-1-->int
+
+how many characters are there in c lang?
+256 characters
+'A' - 'Z'
+'a' - 'z'
+'0' - '9'
+'@' , '*'
+
+===============================================
+Operators in c lang
+
+1)Unary operator(the operator which takes single operand)
+unary operator is divided into 4 types
+
+1)unary minus(-)
+to negate the number
+
+int a=10;
+a=-a;
+a=-10
+
+int a=-10;
+a=-a; //--10 //10
+a=10
+
+2)Increment operator(++)
+to increment the value of a variable by 1
+
+int num=5;
+num++; // num=num+1 //num=5+1 //num=6
+
+increment operator is divided into 2 types
+1)pre increment operator(increment,assignment)
+int a=10;
+int b=++a;
+//a=11
+//b=11
+
+
+
+2)post increment operator(assignment, increment)
+int a=10;
+int b=a++;
+//b=10
+//a=11
+
+
+
+2)Decrement operator(--)
+to decrement the value of a variable by 1
+
+int num=5;
+num--; // num=num-1 //num=5-1 //num=4
+
+Decrement operator is divided into 2 types
+1)post decrement operator(assignment,decrement)
+int a=10;
+int b=a--;
+//b=10
+//a=9
+
+2)Pre decrement operator(decrement,assignment)
+int a=10;
+int b=--a;
+
+//a=9
+//b=9
+
+
+4)sizeof()--->is used to give size in bytes
+sizeof(1)--->4 bytes
+sizeof(int)--->4 bytes
+sizeof('a') -->1 byte
+sizeof(1.5)-->8 bytes
+sizeof(1.5f)-->4 bytes
+
+int a=10;
+sizeof(a) -->4 bytes
+========================================
+Binary operator
+==>Binary operator will take 2 operands
+binary operator is divided into 4 types
+1)Arithmetic operators( + - / * %(modulo)
+
+/ gives quotient part after division
+10/2 = 5
+
+% gives remainder part after division
+10%2 = 0
+3%2 = 1
+2 % 3 = 2
+
+2)Relational operators( >  <  >=  <=  ==  !=)
+relational operators return 1 if expression is true
+relational operators return 0 if expression is false
+
+5> 2 
+o/p -->1
+
+5<2 
+o/p -->0
+
+5==2
+o/p-->0
+
+int a=5==2; //int a=0
+
+5!=2
+//1
+================================================
+Assignment operator(=) (RHS  TO LHS)
+
+int   a       =      5;
+variable		 value
+
+5 = int a;//error
+================================
+Logical Operator( && || !)
+
+
+
+==========================================================

@@ -1,0 +1,16 @@
+{
+  "image_id": "IMG_9022",
+  "detections": [
+    {
+      "bounding_box": [300, 150, 500, 400],
+      "scientific_name": "Odocoileus virginianus",
+      "common_name": "White-tailed Deer",
+      "confidence_score": 0.95,
+      "classification_category": "Mammal"
+    }
+  ],
+  "metadata": {
+    "lat": 40.7128,
+    "lon": -74.0060
+  }
+}

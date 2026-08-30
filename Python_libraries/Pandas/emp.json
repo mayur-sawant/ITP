@@ -1,0 +1,23 @@
+[
+{
+'id' : 101,
+'empn':'rohit',
+'age' : 22,
+'role' : 'admin'
+}
+,
+{
+'id' : 102,
+'empn' : 'raj',
+'age' : 18,
+'role' : 'salesman'
+}
+,
+{
+'id' : 103,
+'empn' : 'xyz',
+'age' : 34,
+'role' : 'dmeo'
+}
+
+]
