@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Shop</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'book/style.css' %}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero" aria-labelledby="page-title">
+            <p class="eyebrow">Independent bookshop</p>
+            <h1 id="page-title">Welcome to Book Shop</h1>
+            <p class="intro">Keep your shelves organized with a simple catalogue of books.</p>
+            <a class="button-link" href="{% url 'add' %}">Add a book</a><br>
+            <a class="button-link" href="{% url 'show' %}">Edit Book details</a>
+        </section>
+        {% if messages %}
+            {% for message in messages %}
+                <section class="panel">
+                    <p>{{ message }}</p>
+                </section>
+            {% endfor %}
+        {% endif %}
+    </main>
+</body>
+</html>

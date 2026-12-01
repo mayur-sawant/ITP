@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to the Student Portal</h1>
+    <p>Enter your details to view marks.</p>
+    <form action="{% url 'marks' %}" method="post" style="text-align: center;">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Enter your student ID" required><br>
+        <input type="password" name="password" placeholder="Enter your password" required><br>
+        <button type="submit">View Marks</button>
+    </form>
+    {% if status %}<div class="result-panel" style="text-align: center;"><p class="eyebrow">your marks are</p><dl><dt>Maths</dt><dd>{{ maths }}</dd><dt>Science</dt><dd>{{ science }}</dd></dl></div>{% endif %}
+    <br>
+    <a href="{% url 'calculator' %}">Calculator</a>
+    <br>
+    <a href="{% url 'marks' %}">View Marks</a>
+    <br>
+    <a href="{% url 'home' %}">Logout</a>
+</body>
+</html>

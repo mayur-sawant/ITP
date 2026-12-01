@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Shop</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'book/style.css' %}">
+</head>
+<body>
+    <main class="page-shell">
+    <h2 id="add-book-title">Enter the details here to remove the book details</h2>
+    <section class="panel" aria-labelledby="add-book-title">
+        <form action="{% url 'remove' %}" method="post">
+                {% csrf_token %}
+                <label for="book-name">Book name</label>
+                <input id="book-name" type="text" name="book_name" placeholder="Enter book name" required>
+
+                
+                <button type="submit">Remove book</button>
+            </form>
+        <section class = 'message'>
+        </section>
+        <p><a href="{% url 'home' %}">Back to home</a></p>
+        <p><a href="{% url 'show' %}">View Books</a></p>
+    </section>
+    </main>
+</body>
+</html>

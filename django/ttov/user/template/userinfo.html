@@ -1,0 +1,14 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'user/style.css' %}">
+    <title>TTOV | User info</title>
+</head>
+<body>
+    <header class="site-header"><a class="brand" href="{% url 'home' %}"><span class="brand-mark">T</span>TOV / workspace</a><nav class="nav"><a href="{% url 'home' %}">Home</a><a href="{% url 'register' %}">Register</a></nav></header>
+    <main class="page-shell"><section class="form-layout"><div><p class="eyebrow">Profile snapshot</p><h1>Your details.</h1><p class="lede">Here is the information received from the registration form.</p></div><div class="result-panel"><p class="eyebrow">User information</p><dl><dt>Username</dt><dd>{{ username }}</dd><dt>Email</dt><dd>{{ email }}</dd><dt>Password</dt><dd>Hidden</dd></dl><a class="back-link" href="{% url 'home' %}">← Return to workspace</a></div></section></main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Shop</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'book/style.css' %}">
+</head>
+<body>
+    <main class="page-shell">
+    <h2 id="add-book-title">Book Details</h2>
+    {% if messages %}
+        {% for message in messages %}
+            <section class="panel">
+                <p>{{ message }}</p>
+            </section>
+        {% endfor %}
+    {% endif %}
+    <!--<section class="panel" aria-labelledby="add-book-title">-->
+        <div>
+            <table >
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Book Name</th>
+                        <th>Price</th>
+                        <th>Availability</th>
+                        <th>Author</th>
+                        <th>Publication Date</th>
+                        <th>Edit</th> 
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in books %}
+                    <tr>
+                        <td>{{ i.bid }}</td>
+                        <td>{{ i.book_name }}</td>
+                        <td>{{ i.price }}</td>
+                        <td>{% if i.available %}Yes{% else %}No{% endif %}</td>
+                        <td>{{ i.author }}</td>
+                        <td>{{ i.pdate }}</td>
+                        <td> 
+                            <a class="button-link" href="{% url 'edit' i.bid %}" >Edit</a>
+                        </td>
+                        <td>
+                            <a class="button-link" href="{% url 'remove_book' i.bid %}" >Remove</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No books found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p><a href="{% url 'home' %}">Back to home</a></p>
+        <p><a href="{% url 'remove' %}">Remove Book</a></p>
+   <!--</section>-->
+    </main>
+</body>
+</html>

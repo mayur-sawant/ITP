@@ -1,0 +1,14 @@
+{% extends 'blog1/base.html' %}
+{% block title %}{{ post.title }} | Ink & Interval{% endblock %}
+{% block content %}
+<article class="article shell">
+    <a class="back-link" href="{% url 'home' %}">← Back to stories</a>
+    <div class="article-header">
+        <p class="kicker">{{ post.author }} <span class="dot">•</span> {{ post.created_at|date:'M d, Y' }}</p>
+        <h1>{{ post.title }}</h1>
+        <p class="article-excerpt">{{ post.excerpt }}</p>
+    </div>
+    {% if post.image %}<img class="article-image" src="{{ post.image.url }}" alt="{{ post.title }}">{% endif %}
+    <div class="article-content">{{ post.content|linebreaks }}</div>
+</article>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to the Student Portal</h1>
+    <h2> Find the factorial of a number</h2>
+    <p>Enter the number </p>
+    <form action="{% url 'calculator' %}" method="post" style="text-align: center;">
+        {% csrf_token %}
+        <input type="number" name="number" placeholder="Enter a number" required><br>
+        <button type="submit">Calculate Factorial</button>
+    </form>
+     {% if status %}<div class="result-panel" style="text-align: center;"><p class="eyebrow">your factorial is </p><dl><dt>fact</dt><dd>{{ fact }}</dd></div>{% endif %}
+
+    <ul>
+        <li><a href="{% url 'home' %}">logout</a></li>
+        <li><a href="{% url 'calculator' %}">Calculator</a></li>
+        <li><a href="{% url 'marks' %}">Marks</a></li>  
+    </ul>
+
+    
+</body>
+</html>

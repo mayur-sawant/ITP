@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'user/style.css' %}">
+    <title>TTOV | Register</title>
+</head>
+<body>
+    <header class="site-header"><a class="brand" href="{% url 'home' %}"><span class="brand-mark">T</span>TOV / workspace</a><nav class="nav"><a href="{% url 'home' %}">Home</a><a href="{% url 'calculator' %}">Calculator</a></nav></header>
+    <main class="page-shell">
+        <section class="form-layout">
+            <div><p class="eyebrow">01 / profile</p><h1>Register your details.</h1><p class="lede">A quick local profile card for this session. Your entries stay on this page for review.</p></div>
+            <div>
+                <div class="form-panel">
+                    <h2>Profile form</h2>
+                    <form method="post" action="{% url 'register' %}">
+                        {% csrf_token %}
+                        <div class="field"><label for="username">Username</label><input type="text" id="username" name="username" value="{{ username1|default:'' }}" required></div>
+                        <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" value="{{ email1|default:'' }}" required></div>
+                        <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" value="{{ password1|default:'' }}" required></div>
+                        <button class="button" type="submit">Review details</button>
+                    </form>
+                </div>
+                {% if status %}<div class="result-panel"><p class="eyebrow">Submitted profile</p><h2>Looks good.</h2><dl><dt>Username</dt><dd>{{ username1 }}</dd><dt>Email</dt><dd>{{ email1 }}</dd><dt>Password</dt><dd>Hidden</dd></dl></div>{% endif %}
+                <a class="back-link" href="{% url 'home' %}">← Return to workspace</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

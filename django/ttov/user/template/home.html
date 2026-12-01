@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'user/style.css' %}">
+    <title>TTOV | Dashboard</title>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}"><span class="brand-mark">T</span>TOV / workspace</a>
+        <nav class="nav"><a href="{% url 'register' %}">Register</a><a href="{% url 'calculator' %}">Calculator</a></nav>
+    </header>
+    <main class="page-shell">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Your simple utility desk</p>
+                <h1>Make space for useful things.</h1>
+                <p class="lede">A small, focused workspace for capturing user details and handling quick calculations without the clutter.</p>
+            </div>
+            <aside class="hero-note"><strong>Today’s tools</strong><p>Register a profile or use the calculator. Everything starts here.</p></aside>
+        </section>
+        <section class="tool-grid" aria-label="Available tools">
+            <a class="tool-card" href="{% url 'register' %}"><div><p class="eyebrow">01 / profile</p><h3>Register details</h3><p>Enter your information and review it on the same page.</p></div><span class="arrow">↗</span></a>
+            <a class="tool-card" href="{% url 'calculator' %}"><div><p class="eyebrow">02 / utility</p><h3>Quick calculator</h3><p>Add two numbers and get an immediate result.</p></div><span class="arrow">↗</span></a>
+        </section>
+    </main>
+</body>
+</html>

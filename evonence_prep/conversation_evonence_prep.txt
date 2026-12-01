@@ -1,0 +1,220 @@
+EVONENCE AI/ML ENGINEER – FIRST ROUND PREP
+Conversation log (saved 2026-11-15)
+========================================================================
+
+------------------------------------------------------------------------
+[1] USER
+------------------------------------------------------------------------
+I am preparing for an AI/ML engineer interview with Evonence in India, but I
+can't clear their first round, even after many attempts. In the first round
+you build one AI agent from the details they give you, upload it to their
+portal, then take screenshots of the outputs and upload them in a doc file.
+Every time I score below 50, whatever I do. Sometimes the agent doesn't match
+what they want, or I miss a file. Last time I used ADK to build the agent but
+forgot to upload the .env file. I have always used Claude to build the agent
+(they allow it), but it's still hard. Please help me analyse this. Two agent
+briefs are in the demo_agents folder and the upload rules are in the
+upload_rules folder. Submission portal:
+https://submission-portal-238017122334.asia-south1.run.app/
+
+------------------------------------------------------------------------
+[1] CLAUDE – ANALYSIS
+------------------------------------------------------------------------
+Sources reviewed: both Use_Case_Details.docx files (UC02 Log Analysis, UC04
+Image Investigation), the photo of the rules slide, the portal page, and the
+log dataset.
+
+1. THE UPLOAD RULES ARE BEING BROKEN BEFORE ANYONE OPENS THE CODE
+   Rules slide ("Agent Assessment Rules & Regulations"):
+   What to upload:
+     1) A folder named "code" containing your clean code
+     2) A .docx file containing ONLY screenshots of the output you present
+   What not to upload:
+     1) No ZIP files            <-- you have been uploading a zip
+     2) The code folder must not contain pycache, venv, node_modules, or
+        any other irrelevant files
+   Portal: "Code Files: choose your entire project folder"; "Output File:
+   single PDF or DOCX"; only ONE submission per use case; Use Case IDs
+   UC01-UC07; it says it is part of the "Evonence Innovate 2026 Google
+   Cloud AI Hackathon".
+
+   About .env: never upload your real key. Upload .env.example with
+   placeholder values, plus a README with setup steps.
+
+   Suggested structure:
+     code/
+       agent_name/ (__init__.py, agent.py, tools.py)
+       data/ (the dataset they gave you = the knowledge source)
+       requirements.txt (pinned versions)
+       .env.example
+       README.md
+
+2. THE USE-CASE DOC IS THE MARKING SCHEME
+   Every bullet in "Key Considerations" and "Expected Output" must be built
+   into the agent and shown in a screenshot.
+
+   UC02 – Log Analysis (dataset facts):
+   - 500 entries, all from one Cloud Run job; mostly dbt runs on BigQuery
+     (19 models/tests per run).
+   - Only 25 of the 500 entries have a "severity" field. Errors and warnings
+     are inside textPayload, mixed with ANSI colour codes. Filtering on
+     severity misses the real failure.
+   - The real incident is on 2026-09-26 at 08:20. Model bi.ai_bot_activity
+     failed with "Billing has not been enabled for this project ... sandbox
+     mode". Because of that, 9 downstream items were skipped (including
+     full_fleet_ai_crawl_rollup). Result: PASS=9 ERROR=1 SKIP=9. The job
+     reported failure to pipeline-events and logged "WARNING Container
+     called exit(1)". The re-run at 08:22-08:23 passed 19/19.
+   - Recurring warnings: an unused dbt config path, a patch name that
+     doesn't match ('lead_dasboard_...', which has a typo), and deprecation
+     warnings. These belong under "needs further investigation".
+   - Confirmed: the billing cause (the log says it). Inferred only: why the
+     next run passed (the logs don't show billing being enabled).
+   - Build approach: clean the logs (strip ANSI codes, take severity from
+     the text, group entries into runs), then give the LLM tools such as
+     list_runs, get_run_details, search_logs, find_errors. The prompt
+     should require Confirmed / Inferred / Limitations / Evidence, with
+     timestamps and insertIds cited.
+   - Screenshots: identify the service -> interpret a log line -> findings
+     for the failed run -> evidence -> follow-up question -> "anything to
+     investigate further?" -> a question the logs can't answer.
+
+   UC04 – Image Investigation:
+   - "Demonstrate using the complete provided dataset" means all ~20 images.
+   - Use all 11 report fields, in order: Image Summary, Primary Subject,
+     Visual Clues, Probable Location, Identified Landmark, Location
+     Confidence, Authenticity (with confidence), History, Reasoning,
+     Additional Observations, Sources.
+   - Keep Observed / Inferred / Verified separate, and add a web search
+     tool so "Verified" has real sources.
+   - Show at least one image where the agent says it can't confirm, plus a
+     follow-up question about an analysed image.
+   - No hardcoding of specific images. The dataset has both img17.jpg and
+     img17.png, and no img6 or img19; treat each file as its own case.
+
+3. SMALLER THINGS
+   - Use Gemini + ADK / Vertex AI (it's a Google Cloud hackathon).
+   - Choose the correct Use Case ID; type the name exactly as in the doc.
+   - Make screenshots readable with the full Q&A visible, ordered as the
+     doc lists its requirements.
+   - Delete venv and __pycache__; confirm a fresh install from the README
+     works.
+
+FINAL CHECKLIST
+ [ ] Folder named "code", NOT zipped, no venv/pycache/checkpoints
+ [ ] requirements.txt, .env.example, README.md, data files included
+ [ ] Every Key Consideration / Expected Output bullet has screenshot proof
+ [ ] .docx contains only screenshots, in order
+ [ ] Use Case ID and name match the doc
+
+------------------------------------------------------------------------
+[2] USER
+------------------------------------------------------------------------
+I've added the agent I built last time (which didn't qualify) in the
+last_agent folder. Please check it.
+
+------------------------------------------------------------------------
+[2] CLAUDE – REVIEW OF last_agent/code
+------------------------------------------------------------------------
+Contents: agent.py, __init__.py, data/system_logs.json (same as the given
+dataset). ADK agent using gemini-2.5-flash with 3 tools: get_summary,
+search_logs, get_context.
+
+What's good: when run, the tools correctly found all 8 dbt runs and the
+billing failure on 26 Sep. The prompt uses Confirmed / Inferred / Not in
+logs labels, cites insertIds, and closely follows the doc.
+
+Problems, most serious first:
+
+1. Whoever checks it probably can't run it
+   - No requirements.txt, no README.md, no .env.example.
+   - The Python package itself is named "code", which clashes with Python's
+     built-in "code" module (confirmed: running "import code" from
+     last_agent/ loaded your package instead of Python's). With adk web this
+     can cause "agent not found" or a broken import. Fix:
+       code/
+         log_agent/ (__init__.py, agent.py)
+         data/system_logs.json
+         requirements.txt
+         .env.example  (GOOGLE_API_KEY=your_key_here,
+                        GOOGLE_GENAI_USE_VERTEXAI=FALSE)
+         README.md     (pip install -r requirements.txt -> add key ->
+                        run adk web from code/)
+   - The .env was loaded from inside the agent folder and wasn't there.
+     Ship .env.example instead of your real key.
+   - Uploading as a ZIP breaks the rules on its own.
+
+2. Severity bug: the agent misses about 30 of the 31 warnings
+   search_logs(severity="WARNING") -> 1 result
+   search_logs(query="[warning]")  -> 31 results
+   Fix: in _load(), work out severity from the message text ([ERROR],
+   [WARNING], "ERROR creating", SKIP, exit(1)) when the field is missing.
+
+3. Error detection is hardcoded to this dataset
+   Line 49 counts errors only if the text contains "Database Error" or
+   "Billing". It misses "1 of 19 ERROR creating ..." and would miss any
+   other kind of failure. Use generic patterns instead: ERROR,
+   "Completed with N error", exit(1), SKIP counts.
+
+4. Smaller fixes
+   - Add per-run skipped-step counts and a list of warnings to get_summary.
+     The "9 skipped because of the failure" chain is the best finding to
+     show.
+   - open() is never closed: use "with open(...)".
+   - Add a get_run(run_id) tool to make follow-up questions easy.
+
+Screenshots (not checked; no .docx provided): identify service -> interpret
+a log line -> findings for 26 Sep -> evidence -> follow-up -> further
+investigation (recurring warnings, lead_dasboard typo) -> a question the
+logs can't answer. Only screenshots in the .docx.
+
+------------------------------------------------------------------------
+[3] USER
+------------------------------------------------------------------------
+Now give me a prompt that creates this type of agent when I attach the agent
+details file, so the agent can pass this round. I'll test it and then we'll
+go ahead.
+
+------------------------------------------------------------------------
+[3] CLAUDE
+------------------------------------------------------------------------
+Saved the prompt to: C:\itp\evonence_prep\agent_builder_prompt.md
+(Paste it into Claude together with Use_Case_Details.docx and the dataset.)
+
+It works for any use case (UC01-UC07). Its phases:
+ Phase 0 – Turn the doc into a numbered checklist (R1, R2...) and study the
+           whole dataset for traps; show both before coding.
+ Phase 1 – ADK + Gemini; tools for data access; google_search in its own
+           sub-agent exposed through AgentTool (ADK doesn't allow built-in
+           tools in the same agent as your own tools); image upload plus a
+           dataset image tool.
+ Phase 2 – code/ folder (not a package) with <usecase>_agent/ inside, data/,
+           requirements.txt, .env.example, README.md, run_dataset.py if
+           needed.
+ Phase 3 – Generic preprocessing, no hardcoding; Confirmed / Inferred /
+           Verified labels; evidence citations; stated limits; follow-ups;
+           the exact output fields from the doc.
+ Phase 4 – Install and run for real; a demo script of 8-15 questions mapped
+           to the R-numbers; check every answer against the data.
+ Phase 5 – Cleanup (pycache, venv, .adk, *.db, real .env) and a mapping
+           table from requirement to code to screenshot.
+ Phase 6 – Exact screenshot order and upload steps (folder not zip, .docx
+           with only screenshots, correct UC ID).
+
+Tips for the test run:
+ - Check the Phase 0 checklist against the doc before it starts coding.
+ - For UC02, a good answer mentions the 26 Sep billing failure, the 9
+   skipped steps and exit(1), and finds about 31 warnings, not 1.
+ - Keep your Gemini API key ready in a local .env.
+ - Afterwards, send the generated code folder for review before you take
+   screenshots.
+
+------------------------------------------------------------------------
+[4] USER
+------------------------------------------------------------------------
+Save this whole conversation in a text file in the current folder.
+
+------------------------------------------------------------------------
+[4] CLAUDE
+------------------------------------------------------------------------
+Saved to C:\itp\evonence_prep\conversation_evonence_prep.txt

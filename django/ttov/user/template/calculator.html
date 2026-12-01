@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'user/style.css' %}">
+    <title>TTOV | Calculator</title>
+</head>
+<body>
+    <header class="site-header"><a class="brand" href="{% url 'home' %}"><span class="brand-mark">T</span>TOV / workspace</a><nav class="nav"><a href="{% url 'home' %}">Home</a><a href="{% url 'register' %}">Register</a></nav></header>
+    <main class="page-shell">
+        <section class="form-layout">
+            <div><p class="eyebrow">02 / utility</p><h1>Numbers, neatly handled.</h1><p class="lede">Add two values and keep the result close at hand.</p></div>
+            <div>
+                <div class="form-panel">
+                    <h2>Quick add</h2>
+                    <form method="post" action="{% url 'calculator' %}">{% csrf_token %}
+                        <div class="field"><label for="num1">First number</label>
+                            <input type="number" step="any" id="num1" name="num1" value="{{ num1|default:'' }}" required></div>
+                            <div class="field"><label for="num2">Second number</label>
+                                <input type="number" step="any" id="num2" name="num2" value="{{ num2|default:'' }}" required>
+                                <label for = 'cal'>Calculation</label>
+                                <select class="field" id="cal" name="cal">
+                                    <option value="{{add | default:'add'}}">Add</option>
+                                    <option value="{{subtract}}">Subtract</option>
+                                    <option value="{{multiply}}">Multiply</option>
+                                    <option value="{{divide}}">Divide</option>
+                                </select>
+                            </div>
+                            <button class="button" type="submit">Calculate total</button></form></div>
+                {% if result is not None %}<div class="result-panel"><p class="eyebrow">Your result</p><h2>Total</h2><p class="result-number">{{ result }}</p></div>{% endif %}
+                <a class="back-link" href="{% url 'home' %}">← Return to workspace</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

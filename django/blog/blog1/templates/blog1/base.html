@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ink & Interval{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'blog1/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell nav-wrap">
+            <a class="brand" href="{% url 'home' %}"><span>Ink</span> & Interval</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="{% url 'home' %}">Stories</a>
+                <a class="write-link" href="{% url 'create-post' %}">Write a story <span aria-hidden="true">+</span></a>
+            </nav>
+        </div>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer class="site-footer">
+        <div class="shell footer-wrap">
+            <p>Thoughts worth keeping.</p>
+            <p class="footer-mark">I&amp;I / 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
