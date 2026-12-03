@@ -9,4 +9,4 @@ def read_root():
 
 @app.post("/greet")
 def greet_user(name: str):
-    return {"message": f"Hello, {name}!"}
+    return {"message":  f"Hello, {name}!"}
