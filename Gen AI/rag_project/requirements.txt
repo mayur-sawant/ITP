@@ -1,0 +1,8 @@
+streamlit
+python-dotnet
+langchain
+langchain-community
+langchain-text-splitter
+langchain-openai
+chromedb
+pypdf
